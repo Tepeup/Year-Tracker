@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import calendar from "calendar-js";
 import moment from "moment";
 import firebase from "firebase/app";
@@ -20,31 +20,27 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function Calendar(props) {
-  // Converting the calendar array form calendar-js to an array of objects with relevant info
-  let arrayToObjectArray = calendar()
-    .of(moment().year(), props.month)
-    .calendar.map((el) =>
-      el.map((el) => ({
-        date: el,
-        month: props.month,
-        colorCode: "#556171",
-      }))
-    );
-
-  // date variables used throughout
-
   const todaysMonth = moment().month();
   const todaysDate = moment().date();
   const todaysYear = moment().year();
-  const currentMonthString = moment().month(todaysMonth).format("MMMM");
+  const selectedYear = props.year || todaysYear;
   const monthStringName = moment().month(props.month).format("MMMM");
-  const yearMonth = moment([todaysYear]).month(props.month).format("YYYY-MM");
-  const daysInMonth = moment(yearMonth, "YYYY-MM").daysInMonth();
+  const arrayToObjectArray = useMemo(
+    () =>
+      calendar()
+        .of(selectedYear, props.month)
+        .calendar.map((week) =>
+          week.map((date) => ({
+            date,
+            month: props.month,
+            colorCode: "#556171",
+          }))
+        ),
+    [selectedYear, props.month]
+  );
 
-  // Hooks
   const classes = useStyles();
-  const [cellInfo, setCellInfo] = useState(arrayToObjectArray);
-  const [calendarData, setCalendarData] = useState(cellInfo);
+  const [calendarData, setCalendarData] = useState(arrayToObjectArray);
   const [open, setOpen] = useState({
     state: false,
     month: null,
@@ -54,32 +50,19 @@ export default function Calendar(props) {
     weekDay: null,
   });
 
-  var dateObj = new Date();
-  var thismonth = dateObj.getUTCMonth() + 1;
-
   const handleOpen = (month, day, year, week, weekDay) => {
-    if (!day == 0) {
-      if (moment().month(month).format("M") < thismonth) {
-        setOpen({
-          state: true,
-          month: month,
-          day: day,
-          year: year,
-          week: week,
-          weekDay: weekDay,
-        });
-      } else if (moment().month(month).format("M") == thismonth) {
-        if (todaysDate >= day) {
-          setOpen({
-            state: true,
-            month: month,
-            day: day,
-            year: year,
-            week: week,
-            weekDay: weekDay,
-          });
-        }
-      }
+    if (
+      day > 0 &&
+      moment([year, props.month, day]).isSameOrBefore(moment(), "day")
+    ) {
+      setOpen({
+        state: true,
+        month,
+        day,
+        year,
+        week,
+        weekDay,
+      });
     }
   };
 
@@ -118,32 +101,46 @@ export default function Calendar(props) {
     .map((x) => x.reduce(reducer))
     .reduce(reducer);
 
-  // Get users month data from Firebase
   useEffect(() => {
+    let isMounted = true;
+    setCalendarData(arrayToObjectArray);
+
     const firestore = firebase.firestore();
     firestore
       .collection("Charts")
       .doc(`${props.user.id}`)
-      .collection(`${todaysYear}`)
+      .collection(`${selectedYear}`)
       .doc(`${monthStringName}`)
       .get()
       .then((snapshot) => {
+        if (!isMounted) return;
         if (snapshot.exists) {
           setCalendarData(JSON.parse(snapshot.data().chartData));
-        } else {
-          return;
         }
+      })
+      .catch((error) => {
+        console.error("Error loading calendar data", error);
       });
 
-    setTimeout(function () {
-      if (!props.mini) {
-        window.location.hash = `${currentMonthString}`;
-        if (currentMonthString == monthStringName) {
-          window.scrollBy(0, -50);
+    return () => {
+      isMounted = false;
+    };
+  }, [props.user.id, selectedYear, monthStringName, arrayToObjectArray]);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (!props.mini && selectedYear === todaysYear && props.month === todaysMonth) {
+        const monthElement = document.getElementById(monthStringName);
+        if (monthElement) {
+          window.scrollTo({
+            top: monthElement.offsetTop - 92,
+            behavior: "smooth",
+          });
         }
       }
     }, 300);
-  }, []);
+    return () => clearTimeout(timeout);
+  }, [props.mini, props.month, selectedYear, todaysYear, todaysMonth, monthStringName]);
 
   let handleModalSubmit = async (day, week, color, workout, notes) => {
     let copyGrid = [...calendarData];
@@ -162,7 +159,7 @@ export default function Calendar(props) {
       .firestore()
       .collection("Charts")
       .doc(`${props.user.id}`)
-      .collection(`${todaysYear}`)
+      .collection(`${selectedYear}`)
       .doc(`${monthStringName}`)
       .set({ chartData: `${JSON.stringify(copyGrid)}` })
       .catch((error) => {
@@ -247,31 +244,36 @@ export default function Calendar(props) {
         data-index={props.num}
       >
         {calendarData &&
-          calendarData.map((e, i) => (
+          calendarData.map((week, weekIndex) => (
             <div
-              key={i}
-              data-index={i}
+              key={weekIndex}
+              data-index={weekIndex}
               className={`cal-week ${props.mini && "cal-week-mini"}`}
             >
-              {e.map((x, i) => (
+              {week.map((day, dayIndex) => (
                 <div
-                  key={i}
-                  data-index={i}
-                  id={x.date}
-                  className={`cal-day ${x.date == 0 ? "hidden" : ""} ${
-                    x.date === todaysDate && props.month === todaysMonth
+                  key={dayIndex}
+                  data-index={dayIndex}
+                  id={day.date}
+                  className={`cal-day ${day.date == 0 ? "hidden" : ""} ${
+                    selectedYear === todaysYear &&
+                    day.date === todaysDate &&
+                    props.month === todaysMonth
                       ? "active"
                       : ""
                   } ${props.mini && "cal-day-mini"}`}
-                  style={{ backgroundColor: x.colorCode }}
-                  onClick={(event) =>
-                      handleOpen(
-                        monthStringName, x.date, todaysYear,
-                        event.target.parentElement.getAttribute("data-index"), i
-                      )
-                    }
+                  style={{ backgroundColor: day.colorCode }}
+                  onClick={() =>
+                    handleOpen(
+                      monthStringName,
+                      day.date,
+                      selectedYear,
+                      weekIndex,
+                      dayIndex
+                    )
+                  }
                 >
-                  {x.date}
+                  {day.date}
                 </div>
               ))}
             </div>

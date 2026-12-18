@@ -1,13 +1,13 @@
 # Pixelated Year
 
-Track the days and intensity of your workouts in a colorful calendar with monthly and yearly views.
-The color of the day is determined by the intesity. 
-Colors can only be updated on days during and prior the current data.
+Track workout days and intensity in monthly cards, a compact year overview, or a full-year pixel heatmap. Use the year selector to view your history.
+The color of each day is determined by workout intensity.
+Colors can only be updated for today or earlier.
 You can record the type of workout and log notes.
 
 "Stars" are given when reaching certain goals in the month.
 
-Create an account to keep track of your results throughout the year or simply previw to mess around with the app.
+Create an account to keep track of your results throughout the year, or preview the app as a guest.
 
 ## Tech Stack
 
