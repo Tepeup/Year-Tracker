@@ -1,442 +1,672 @@
+:root {
+  --ink: #171a1f;
+  --paper: #f4f3ef;
+  --surface: #20242a;
+  --surface-2: #292e35;
+  --muted: #a6adb8;
+  --line: rgba(255, 255, 255, 0.09);
+  --lime: #ede900;
+  --orange: #ff8606;
+  --red: #e83b36;
+  --plum: #600538;
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: Montserrat,-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
-    background-color: #21262b;
-    color:white;
-    overflow-x:hidden
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
+  min-height: 100%;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
 }
 
 * {
   box-sizing: border-box;
 }
-.full-container {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
+
+button,
+textarea,
+input {
+  font: inherit;
 }
 
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  padding: 10px;
-}
-
-.grid-item {
-
-
-  padding: 20px;
-  font-size: 30px;
-  text-align: center;
-}
-
-.color-selection{
-  display: grid;
-  position:fixed;
-  width:100vw;
-  bottom:0;
-  right:0;
-  grid-template-columns: repeat(5,1fr);
-  align-content:end;
-  
-}
-
-.color-block {
-  display: grid;
-  width:20vw;
-  height: 80px;
+button {
   cursor: pointer;
-  color:transparent;
-  text-align: center;
- align-content: center;
- transform: translateY(50px);
- 
- 
 }
 
-
-
-.cal-year{
-padding:60px 0;
-
+.container,
+.main {
+  width: 100%;
+  min-height: 100vh;
 }
 
+.main {
+  display: flex;
+}
 
-
-.cal-month-container{
+/* Sign-in */
+.signin-page {
+  min-height: 100vh;
+  width: 100%;
   display: grid;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1.25fr) minmax(380px, 0.75fr);
+  background: #1b1f24;
 }
 
-.cal-month{
-  display: grid;
-  grid-template-rows: repeat(6,1fr);
-  font-weight: bold;
-  text-align: center;
- 
-  
+.signin-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 42px clamp(32px, 6vw, 88px) 48px;
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 134, 6, 0.16), transparent 24%),
+    radial-gradient(circle at 12% 86%, rgba(96, 5, 56, 0.25), transparent 30%);
 }
-.cal-week{
-  display:grid;
-  grid-template-columns: repeat(7,1fr);
-  width:768px;
+
+.signin-copy::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -220px;
+  bottom: -230px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.018);
+}
+
+.signin-brand,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff;
+  color: #1b1f24;
+  font-size: 17px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.16);
+}
+
+.signin-heading {
+  max-width: 620px;
+  margin: auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.signin-kicker,
+.modal-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  color: #ffb15b;
+}
+
+.signin-heading h1 {
+  margin: 14px 0 18px;
+  max-width: 600px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(52px, 7vw, 88px);
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+
+.signin-heading p {
+  max-width: 500px;
+  margin: 0;
+  color: #bdc3cb;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.55;
+}
+
+.signin-preview {
+  width: 350px;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.signin-preview span {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--preview-color);
+  opacity: .95;
+}
+
+.signin-panel {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f7f6f2;
+}
+
+.login-card {
+  width: min(390px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--ink);
+}
+
+.login-card h2 {
+  margin: 6px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 42px;
+  letter-spacing: -.05em;
+}
+
+.signin-kicker {
+  color: #777e88;
+}
+
+.login-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.login-card button {
+  width: 100%;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid #dadad4;
+  background: #fff;
+  color: #202329;
+  font-weight: 700;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.login-card button svg {
+  width: 18px;
+  margin-left: 18px;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  border-color: #bbbdb6;
+  box-shadow: 0 10px 24px rgba(32,35,41,.08);
+}
+
+.login-card .provider-button::after,
+.login-card .preview-button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
   justify-self: center;
-  
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
 }
 
-.cal-year-mini {
-  display: grid;
-  grid-template-columns: repeat(2,1fr) !important;
-  padding: calc(60px + 2em) .5em;
-  width: 768px;
+.button-title {
+  justify-self: center;
+}
+
+.signin-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #9a9da1;
+  font-size: 13px;
+}
+
+.signin-divider::before,
+.signin-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #deded8;
+}
+
+.login-card .preview-button {
+  background: #20242a;
+  border-color: #20242a;
+  color: #fff;
+}
+
+/* Dashboard navigation */
+.dashboard,
+.dashboard__body {
+  width: 100%;
+}
+
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: rgba(27, 31, 36, .94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-inner {
+  width: min(1180px, calc(100% - 40px));
+  height: 100%;
   margin: 0 auto;
-  grid-gap:0.5em;
-  justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-  
+.nav .brand {
+  color: #fff;
+  font-size: 16px;
 }
-.cal-month-container-mini {
-  color:transparent !important;
 
+.nav .brand-mark {
+  width: 34px;
+  height: 34px;
+  background: #ede900;
+  color: #1b1f24;
+  border-radius: 10px;
 }
-.month-title-mini {
-color: white;
-font-size: 1.2em !important;
-}
-.month-title-mini svg{
- width: 10px;
-}
-.cal-week-mini {
-  width:300px;
-}
-.cal-day-mini {
-  min-height: 0em !important; 
-  color:transparent !important
-}
-@media only screen and (max-width: 600px) {
-.month-title-mini {
-  color: white;
-  font-size: 0.8em !important;
-  }
-}
-@media only screen and (max-width: 768px) {
-  .cal-week {
-    width:100vw;
-  }
-  .cal-year{
-    padding: 60px .5em
-  }
-  .cal-year-mini{
-    display: grid;
-    grid-template-columns: repeat(2,1fr) !important;
-    
-    padding: calc(50px + 2em) .5em;
-    width:100vw;
-  
-  }
-  .cal-week-mini {
-    width:40vw
-  }
-  .month-title{
-    padding-left: .5em !important;
-    font-size:1.5em;
-  }
-  li{
-    font-size: 1.2em !important;
-  }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
 }
-.cal-day{
+
+.nav-actions button,
+.mini-button {
+  width: 40px;
+  height: 40px;
   display: grid;
-  align-content: center;
-  justify-content: center;
-  min-height: 3.5rem;
-  cursor: pointer;
-  font-weight: bold;
-  color:white;
-  transition: background-color 1s;
-  box-shadow:0px 0px 0px 2px #21262b1f inset;
-  aspect-ratio: 1 / 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  color: #fff;
 }
 
-.cal-day:hover{
-  background-color: cornflowerblue !important;
-  }
-  
-
-.hidden{
-  opacity: 0;
-  background-color: none !important;
+.nav-actions button svg,
+.mini-button svg {
+  width: 16px;
+  height: 16px;
 }
 
-
-.selected{
-
-  color:white;
-  font-size: 1em;
-  font-weight: bold;
-  height:100px;
-  transform: translateY(20%);
-  transition: transform 1s;
-
+.nav-actions button:hover {
+  background: rgba(255,255,255,.09);
 }
 
-
-  
-.active {
-  box-shadow:0px 0px 0px 4px white inset;
+.nav-user {
+  max-width: 180px;
+  margin: 0 8px 0 4px;
+  color: #c7ccd3;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-
-#incomplete{
- color: #556171
+.signout-button {
+  border: none !important;
+  background: transparent !important;
 }
 
-#complete {
-  color: #EDE92C
+/* Calendar */
+.cal-year {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 116px max(24px, calc((100vw - 1180px) / 2)) 60px;
+  background: var(--paper);
 }
 
-#diamond {
-  color: rgb(137, 198, 255);
-  filter:drop-shadow(0px 0px 7px white)
- 
-}
-
-
-.dashboard {
-  width: 100vw;
-  overflow-x: hidden;
-
+.cal-month-container {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dfdfd8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(25, 28, 32, .035);
 }
 
 .month-title {
-  font-size: 1.8em;
-  font-weight: bold;
-  padding: 1em 0em;
+  height: 48px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding-right: .3em;
-
+  padding: 0 4px 12px;
+  color: #25292f;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
 }
 
-ul {
-  list-style-type: none;
-  margin:0;
-  display: grid;
-  grid-template-columns: 1fr 4fr 1fr;
-  grid-template-rows: 1fr;
-  width:100vw;
-  max-width: 800px;
-  align-content: center;
-  padding: 0.5em 1em;
-  justify-content: space-between;
+.month-stars {
+  display: flex;
+  gap: 5px;
 }
 
-li{
-  width:fit-content;
-  color: white;
-  font-weight:bold;
-  font-size: 2em ;
-  height: 50px;
-  display: grid;
-  align-content: center;
-  text-align: center;
-  justify-self: center;
-  
+.month-stars svg {
+  width: 11px;
+  height: 11px;
 }
-nav button{
+
+.cal-month {
   display: grid;
-  width:fit-content;
-  border:none;
-  background: none;
-  justify-content: center;
-  align-content: center;
-  height:50px;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 3px;
+}
+
+.cal-week {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-day {
+  min-width: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font-size: clamp(9px, .75vw, 12px);
+  font-weight: 800;
+  box-shadow: none;
+  transition: transform .14s ease, filter .14s ease;
   cursor: pointer;
-  color: white;
-  font-weight:bold;
-  font-size:24px;
-  
-
 }
 
+.cal-day:hover {
+  transform: scale(.92);
+  filter: brightness(1.12);
+}
 
-.login-card{
-  width:350px;
-  height:auto;
-  max-height: 100vh;
-  background-color: #21262b;
+.cal-day.hidden {
+  opacity: 0;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.cal-day.active {
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #25292f;
+}
+
+#incomplete {
+  color: #d4d6d8;
+}
+
+#complete {
+  color: #e3ce00;
+}
+
+#diamond {
+  color: #68aef2;
+  filter: none;
+}
+
+.cal-year-mini {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  padding-inline: max(24px, calc((100vw - 1180px) / 2));
+  gap: 12px;
+}
+
+.cal-month-container-mini {
+  color: inherit !important;
+  padding: 10px;
+}
+
+.cal-month-container-mini .month-title {
+  height: 32px;
+  font-size: 12px;
+  padding: 0 2px 6px;
+}
+
+.cal-week-mini,
+.cal-day-mini {
+  width: 100%;
+}
+
+.cal-day-mini {
+  min-height: 0;
+  color: transparent !important;
+  border-radius: 3px;
+}
+
+/* Workout modal */
+.MuiDialog-paper {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.workout-modal {
+  width: 100vw;
+  min-height: 100vh;
   display: grid;
-  justify-content: center;
-  align-content: space-around;
-  box-shadow: 0  20px 50px rgba(0, 0, 0, 0.8);
-  padding:2em;
-  text-align: center;
-  grid-gap:1em
+  place-items: center;
+  position: relative;
+  padding: 32px;
+  color: #fff;
+  overflow-y: auto;
+  background: #20242a;
 }
 
-.login-card button{
-  width:250px;
-  height: 60px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  justify-content: center;
-  cursor: pointer;
-  justify-self: center;
-  background-color: #21262b;
-  border: solid white 1px;
-  padding:1em;
-  border-radius: .2em;
-  color:white
+.modal-content {
+  width: min(520px, 100%);
+  padding: 24px;
+  position: relative;
 }
 
-
-
-.login-card button:hover{
-  background-color: white;
-  color:#21262b;
-  border: solid white 1px;
-}
-
-svg{
-background: none;
-width: 25px;
-justify-self: center;
-}
-
-.signin-title{
-  font-weight: bold;
-  font-size: 1.8em;
-  margin:1em 0em;
-  background-color: #f3ec78;
-  background-image: linear-gradient(-90deg, #600538, #e83b36,#ff8606,#fffe01);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent; 
-  -moz-text-fill-color: transparent;
-  
-}
-.button-title{
-     display: grid;
-    align-self: center ;
-    font-size: 1.2em;
-}
-.login-card svg{
-  align-self: center;
-}
-.mini-toggle {
-  position: fixed;
-  bottom:12%;
-  right:5%
-}
-
-.mini-button {
-  background: transparent;
-  height: 50px;
-  width:50px;
- 
-}
-
-.preview-button {
-  width: 150px !important;
-  border: none !important
-}
-
-
-
-.exercise-icons{
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  padding:1em 0;
-}
-
-.exercise-icons button{
- background-color: inherit;
- border: none;
- color:white;
- margin:0 !important;
-}
-
-.modal-input{
-  min-width: 300px;
-  width:100%;
-  background-color: white;
-  border: none;
-  margin: 1em 0;
-  height: 70px;
-  border-radius: 1em;
-  padding: .5em;
-  font-size: 16px;
-}
-
-.modal-submit{
-width:100%;
-margin-top:1em;
-
-border-radius: 1em;
-border: none;
-background-color: white;
-font-weight: bold;
-padding: .5em;
-}
-.workout-modal{
-
-  padding:1em;
-  overflow-y: scroll;
-  width:100vw;
-  height:100vh;
-  color:white;
-  justify-content: center;
-  display: grid;
-  text-align: center;
-  grid-auto-rows: auto;
-  position: relative;;
-
- 
-}
-
-.modal-close{
+.modal-close {
   position: absolute;
-  top: .5em;
-  right:.5em;
-  font-size: 1.5em;
-  background-color: inherit;
-  border: none;
-  color:inherit
+  z-index: 2;
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  background: rgba(0,0,0,.12);
+  color: #fff;
+  font-size: 18px;
 }
 
-.workout-modal button {
-  max-height: 50px ;
-  margin-bottom: 3em;
+.modal-content h1 {
+  margin: 8px 0 32px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px, 8vw, 64px);
+  letter-spacing: -.055em;
+  line-height: 1;
 }
 
-h1,h4{
-  margin:1em 0
-}
-button{
-  cursor: pointer;
-}
-
-.active-button{
-  color:black !important;
-  background-color: white !important;
-  border-radius: 1em;
-  
+.modal-content h4 {
+  margin: 22px 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .13em;
 }
 
-input:focus {
+.exercise-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.exercise-icons button {
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.exercise-icons button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.exercise-icons button.active-button {
+  background: #fff;
+  color: #20242a;
+  border-color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+}
+
+.modal-input {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 12px;
+  background: rgba(255,255,255,.92);
+  color: #20242a;
+  padding: 16px;
   font-size: 16px;
-  
 }
-input[type='text'],
-input[type='number'],
-textarea {
-font-size: 16px;
+
+.modal-submit {
+  width: 100%;
+  height: 56px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #20242a;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 980px) {
+  .signin-page {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-copy {
+    min-height: 54vh;
+  }
+
+  .signin-heading h1 {
+    font-size: clamp(48px, 10vw, 72px);
+  }
+
+  .signin-preview {
+    display: none;
+  }
+
+  .signin-panel {
+    min-height: 46vh;
+  }
+
+  .cal-year {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cal-year-mini {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .signin-copy {
+    min-height: 48vh;
+    padding: 24px 22px 36px;
+  }
+
+  .signin-heading h1 {
+    margin: 10px 0 12px;
+    font-size: 46px;
+  }
+
+  .signin-heading p {
+    font-size: 16px;
+  }
+
+  .signin-panel {
+    align-items: start;
+    padding: 36px 22px;
+  }
+
+  .login-card h2 {
+    font-size: 34px;
+  }
+
+  .nav-inner {
+    width: calc(100% - 24px);
+  }
+
+  .nav .brand-name,
+  .nav-user {
+    display: none;
+  }
+
+  .cal-year {
+    grid-template-columns: 1fr;
+    padding: 92px 12px 32px;
+    gap: 12px;
+  }
+
+  .cal-month-container {
+    padding: 12px;
+  }
+
+  .cal-year-mini {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 92px 8px 24px;
+  }
+
+  .cal-month-container-mini {
+    padding: 6px;
+  }
+
+  .cal-day {
+    font-size: 10px;
+  }
+
+  .modal-content {
+    padding: 12px;
+  }
+
+  .exercise-icons {
+    gap: 5px;
+  }
+
+  .exercise-icons button {
+    height: 56px;
+  }
 }

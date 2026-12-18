@@ -115,16 +115,15 @@ export default function WorkoutModal(props) {
       className="workout-modal"
       style={{ backgroundColor: `${colorPalette[value - 1]}` }}
     >
-      <button className="modal-close" onClick={props.close}>
-        &#10006;
+      <button className="modal-close" onClick={props.close} aria-label="Close">
+        &#10005;
       </button>
 
-      <div>
-        <h1>
-          {props.month} {props.day}, {props.year}
-        </h1>
+      <div className="modal-content">
+        <span className="modal-eyebrow">Daily check-in</span>
+        <h1>{props.month} {props.day}</h1>
 
-        <h4>EXERCISE TYPE</h4>
+        <h4>Exercise type</h4>
         <div className="exercise-icons">
           <button
             className={icon == 1 ? "active-button" : null}

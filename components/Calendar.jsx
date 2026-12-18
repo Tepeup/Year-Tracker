@@ -213,32 +213,34 @@ export default function Calendar(props) {
         </Dialog>
       </div>
       <span className={`month-title ${props.mini && "month-title-mini"}`}>
-        {`${monthStringName} ${todaysYear}  `}
-        {attempt > 35 ? (
-          <div>
-            <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />{" "}
-            <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />{" "}
-            <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />
-          </div>
-        ) : (
-          <div>
-            <FontAwesomeIcon
-              id={attempt >= 5 ? "complete" : "incomplete"}
-              icon={faStar}
-              title={` One Star 5 points`}
-            />{" "}
-            <FontAwesomeIcon
-              id={attempt >= 15 ? "complete" : "incomplete"}
-              icon={faStar}
-              title={`Two Star 15 points`}
-            />{" "}
-            <FontAwesomeIcon
-              id={attempt >= 25 ? "complete" : "incomplete"}
-              icon={faStar}
-              title={`Three Star 25 points`}
-            />
-          </div>
-        )}
+        <span>{`${monthStringName}`}</span>
+        <span className="month-stars" aria-label="Monthly progress">
+          {attempt > 35 ? (
+            <>
+              <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />
+              <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />
+              <FontAwesomeIcon id={"diamond"} icon={faStar} title={`Diamond`} />
+            </>
+          ) : (
+            <>
+              <FontAwesomeIcon
+                id={attempt >= 5 ? "complete" : "incomplete"}
+                icon={faStar}
+                title={`One Star 5 points`}
+              />
+              <FontAwesomeIcon
+                id={attempt >= 15 ? "complete" : "incomplete"}
+                icon={faStar}
+                title={`Two Star 15 points`}
+              />
+              <FontAwesomeIcon
+                id={attempt >= 25 ? "complete" : "incomplete"}
+                icon={faStar}
+                title={`Three Star 25 points`}
+              />
+            </>
+          )}
+        </span>
       </span>
       <div
         className={`cal-month ${props.mini && "cal-month-mini"}`}

@@ -15,26 +15,63 @@ import React from "react";
 
 export default function SignIn() {
   return (
-    <div className="login-card">
-      <span className="signin-title">START TRACKING YOUR JOURNEY</span>
-
-      <button onClick={signInWithGoogle}>
-        <FontAwesomeIcon icon={faGoogle} />
-        <div className="button-title">Login via Google</div>
-      </button>
-      <button onClick={signInWithGithub}>
-        <FontAwesomeIcon icon={faGithub} />
-        <div className="button-title"> Login via Github</div>
-      </button>
-      <button onClick={signinAnonymously} className="preview-button">
-        <FontAwesomeIcon icon={faEye} />
-        <div className="button-title">preview</div>
-      </button>
-
-      {/* <button onClick={signInWithTwitter}>
-        <FontAwesomeIcon size={"small"} icon={faTwitter} />
-        <div className="button-title">Login via Twtiter</div>
-      </button> */}
+    <div className="signin-page">
+      <section className="signin-copy">
+        <div className="signin-brand">
+          <span className="brand-mark">Y</span>
+          <span>Year Tracker</span>
+        </div>
+        <div className="signin-heading">
+          <span className="eyebrow">Build consistency</span>
+          <h1>Make every day count.</h1>
+          <p>
+            Turn your year into a clear, colorful record of movement, effort,
+            and progress.
+          </p>
+        </div>
+        <div className="signin-preview" aria-hidden="true">
+          {[...Array(42)].map((_, index) => (
+            <span
+              key={index}
+              style={{
+                "--preview-color":
+                  index % 9 === 0
+                    ? "#600538"
+                    : index % 5 === 0
+                    ? "#e83b36"
+                    : index % 3 === 0
+                    ? "#ff8606"
+                    : index % 2 === 0
+                    ? "#ede900"
+                    : "#343b43",
+              }}
+            />
+          ))}
+        </div>
+      </section>
+      <section className="signin-panel">
+        <div className="login-card">
+          <div>
+            <span className="signin-kicker">Welcome back</span>
+            <h2>Start tracking</h2>
+          </div>
+          <div className="login-actions">
+            <button onClick={signInWithGoogle} className="provider-button">
+              <FontAwesomeIcon icon={faGoogle} />
+              <span className="button-title">Continue with Google</span>
+            </button>
+            <button onClick={signInWithGithub} className="provider-button">
+              <FontAwesomeIcon icon={faGithub} />
+              <span className="button-title">Continue with GitHub</span>
+            </button>
+          </div>
+          <div className="signin-divider"><span>or</span></div>
+          <button onClick={signinAnonymously} className="preview-button">
+            <FontAwesomeIcon icon={faEye} />
+            <span className="button-title">Explore as guest</span>
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

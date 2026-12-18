@@ -10,14 +10,25 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 
 export default function Nav(props) {
+  const displayName = props.user.displayName
+    ? props.user.displayName
+    : props.user.isAnonymous
+    ? "Guest"
+    : "Welcome";
+
   return (
     <nav className={styles.nav}>
-      <ul>
-        <li>
+      <div className="nav-inner">
+        <div className="brand">
+          <span className="brand-mark">Y</span>
+          <span className="brand-name">Year Tracker</span>
+        </div>
+        <div className="nav-actions">
           <button
             title="Toggle View"
             className="mini-button"
             onClick={props.miniClick}
+            aria-label={props.mini ? "Switch to yearly view" : "Switch to overview"}
           >
             {props.mini ? (
               <FontAwesomeIcon icon={faThList} />
@@ -25,15 +36,17 @@ export default function Nav(props) {
               <FontAwesomeIcon icon={faTh} />
             )}
           </button>
-        </li>
-        <li>{props.user.displayName ? props.user.displayName : "Welcome"}</li>
-
-        <li>
-          <button title="Sign Out" onClick={() => auth.signOut()}>
+          <span className="nav-user">{displayName}</span>
+          <button
+            title="Sign Out"
+            className="signout-button"
+            onClick={() => auth.signOut()}
+            aria-label="Sign out"
+          >
             <FontAwesomeIcon icon={faSignOutAlt} />
           </button>
-        </li>
-      </ul>
+        </div>
+      </div>
     </nav>
   );
 }
