@@ -1,10 +1,11 @@
 :root {
-  --ink: #171a1f;
-  --paper: #f4f3ef;
+  color-scheme: dark;
+  --ink: #f1f3f5;
+  --paper: #15181d;
   --surface: #20242a;
   --surface-2: #292e35;
   --muted: #a6adb8;
-  --line: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.1);
   --lime: #ede900;
   --orange: #ff8606;
   --red: #e83b36;
@@ -51,7 +52,7 @@ button {
   min-height: 100vh;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(380px, 0.75fr);
+  grid-template-columns: 1fr;
   background: #1b1f24;
 }
 
@@ -60,8 +61,8 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 100vh;
-  padding: 42px clamp(32px, 6vw, 88px) 48px;
+  min-height: 50vh;
+  padding: 24px 20px 30px;
   color: #fff;
   overflow: hidden;
   background:
@@ -94,13 +95,37 @@ button {
 .brand-mark {
   width: 36px;
   height: 36px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 11px;
-  background: #fff;
-  color: #1b1f24;
-  font-size: 17px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
   box-shadow: 0 8px 30px rgba(0,0,0,.16);
+}
+
+.brand-mark span {
+  border-radius: 1px;
+}
+
+.brand-mark span:nth-child(1) {
+  background: #556171;
+}
+
+.brand-mark span:nth-child(2) {
+  background: #ede900;
+}
+
+.brand-mark span:nth-child(3) {
+  background: #ff8606;
+}
+
+.brand-mark span:nth-child(4) {
+  background: #e83b36;
+}
+
+.brand-mark span:nth-child(5) {
+  background: #600538;
 }
 
 .signin-heading {
@@ -124,10 +149,10 @@ button {
 }
 
 .signin-heading h1 {
-  margin: 14px 0 18px;
+  margin: 12px 0;
   max-width: 600px;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(52px, 7vw, 88px);
+  font-size: clamp(44px, 12vw, 64px);
   line-height: .96;
   letter-spacing: -.065em;
 }
@@ -136,13 +161,13 @@ button {
   max-width: 500px;
   margin: 0;
   color: #bdc3cb;
-  font-size: clamp(17px, 2vw, 21px);
+  font-size: 16px;
   line-height: 1.55;
 }
 
 .signin-preview {
   width: 350px;
-  display: grid;
+  display: none;
   grid-template-columns: repeat(14, 1fr);
   gap: 5px;
   position: relative;
@@ -160,9 +185,9 @@ button {
 .signin-panel {
   display: grid;
   place-items: center;
-  min-height: 100vh;
-  padding: 32px;
-  background: #f7f6f2;
+  min-height: 50vh;
+  padding: 24px 20px 32px;
+  background: #15181d;
 }
 
 .login-card {
@@ -176,12 +201,12 @@ button {
 .login-card h2 {
   margin: 6px 0 0;
   font-family: "Manrope", sans-serif;
-  font-size: 42px;
+  font-size: 36px;
   letter-spacing: -.05em;
 }
 
 .signin-kicker {
-  color: #777e88;
+  color: #aab1bb;
 }
 
 .login-actions {
@@ -196,9 +221,9 @@ button {
   grid-template-columns: 28px 1fr 28px;
   align-items: center;
   border-radius: 12px;
-  border: 1px solid #dadad4;
-  background: #fff;
-  color: #202329;
+  border: 1px solid #3b414a;
+  background: #22262d;
+  color: #f3f5f7;
   font-weight: 700;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
@@ -210,7 +235,7 @@ button {
 
 .login-card button:hover {
   transform: translateY(-2px);
-  border-color: #bbbdb6;
+  border-color: #737b86;
   box-shadow: 0 10px 24px rgba(32,35,41,.08);
 }
 
@@ -233,7 +258,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #9a9da1;
+  color: #929aa5;
   font-size: 13px;
 }
 
@@ -242,13 +267,18 @@ button {
   content: "";
   height: 1px;
   flex: 1;
-  background: #deded8;
+  background: #353a42;
 }
 
 .login-card .preview-button {
-  background: #20242a;
-  border-color: #20242a;
-  color: #fff;
+  background: #ede900;
+  border-color: #ede900;
+  color: #1b1f24;
+}
+
+.login-card .preview-button:hover {
+  border-color: #fff94a;
+  background: #fff94a;
 }
 
 /* Dashboard navigation */
@@ -257,13 +287,18 @@ button {
   width: 100%;
 }
 
+.dashboard {
+  overflow-x: hidden;
+  background: var(--paper);
+}
+
 .nav {
   position: fixed;
   z-index: 20;
   top: 0;
   left: 0;
   width: 100%;
-  height: 72px;
+  height: 64px;
   background: rgba(27, 31, 36, .94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
@@ -271,7 +306,8 @@ button {
 }
 
 .nav-inner {
-  width: min(1180px, calc(100% - 40px));
+  width: calc(100% - 32px);
+  max-width: 1180px;
   height: 100%;
   margin: 0 auto;
   display: flex;
@@ -287,9 +323,9 @@ button {
 .nav .brand-mark {
   width: 34px;
   height: 34px;
-  background: #ede900;
   color: #1b1f24;
   border-radius: 10px;
+  padding: 5px;
 }
 
 .nav-actions {
@@ -322,6 +358,7 @@ button {
 }
 
 .nav-user {
+  display: none;
   max-width: 180px;
   margin: 0 8px 0 4px;
   color: #c7ccd3;
@@ -336,24 +373,29 @@ button {
   background: transparent !important;
 }
 
+.nav .brand-name {
+  display: none;
+}
+
 /* Calendar */
 .cal-year {
   min-height: 100vh;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  padding: 116px max(24px, calc((100vw - 1180px) / 2)) 60px;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 80px 14px 28px;
   background: var(--paper);
 }
 
 .cal-month-container {
   min-width: 0;
-  padding: 18px;
-  border: 1px solid #dfdfd8;
+  scroll-margin-top: 92px;
+  padding: 14px;
+  border: 1px solid #30353d;
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 8px 30px rgba(25, 28, 32, .035);
+  background: #20242a;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .16);
 }
 
 .month-title {
@@ -362,7 +404,7 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 4px 12px;
-  color: #25292f;
+  color: #f1f3f5;
   font-family: "Manrope", sans-serif;
   font-size: 17px;
   font-weight: 800;
@@ -399,8 +441,9 @@ button {
   border: 0;
   border-radius: 6px;
   color: #fff;
-  font-size: clamp(9px, .75vw, 12px);
+  font-size: 12px;
   font-weight: 800;
+  font-family: inherit;
   box-shadow: none;
   transition: transform .14s ease, filter .14s ease;
   cursor: pointer;
@@ -418,7 +461,7 @@ button {
 }
 
 .cal-day.active {
-  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #25292f;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #20242a;
 }
 
 #incomplete {
@@ -435,16 +478,16 @@ button {
 }
 
 .cal-year-mini {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
   margin: 0;
-  padding-inline: max(24px, calc((100vw - 1180px) / 2));
-  gap: 12px;
+  padding: 80px 8px 24px;
+  gap: 8px;
 }
 
 .cal-month-container-mini {
   color: inherit !important;
-  padding: 10px;
+  padding: 6px;
 }
 
 .cal-month-container-mini .month-title {
@@ -474,199 +517,376 @@ button {
 }
 
 .workout-modal {
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  place-items: center;
-  position: relative;
-  padding: 32px;
+  place-items: start center;
+  padding: max(14px, env(safe-area-inset-top)) 12px
+    max(20px, env(safe-area-inset-bottom));
   color: #fff;
   overflow-y: auto;
-  background: #20242a;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255,255,255,.08), transparent 34%),
+    #1b1f24;
 }
 
 .modal-content {
-  width: min(520px, 100%);
-  padding: 24px;
-  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 22px 18px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-top: 3px solid var(--intensity-color);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(42,47,55,.98), rgba(29,33,39,.98));
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.modal-eyebrow {
+  color: #c6ccd4;
+  font-size: 10px;
+}
+
+.modal-header h1 {
+  margin: 8px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(32px, 9vw, 46px);
+  letter-spacing: -.055em;
+  line-height: 1.05;
 }
 
 .modal-close {
-  position: absolute;
-  z-index: 2;
-  top: 24px;
-  right: 24px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 50%;
-  background: rgba(0,0,0,.12);
-  color: #fff;
-  font-size: 18px;
-}
-
-.modal-content h1 {
-  margin: 8px 0 32px;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(38px, 8vw, 64px);
-  letter-spacing: -.055em;
-  line-height: 1;
-}
-
-.modal-content h4 {
-  margin: 22px 0 12px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .13em;
-}
-
-.exercise-icons {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.exercise-icons button {
-  height: 64px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.22);
+  border: 1px solid rgba(255,255,255,.14);
   border-radius: 12px;
-  background: rgba(255,255,255,.08);
+  background: rgba(255,255,255,.05);
   color: #fff;
+  font-size: 16px;
 }
 
-.exercise-icons button svg {
-  width: 22px;
-  height: 22px;
+.modal-section {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,.1);
 }
 
-.exercise-icons button.active-button {
+.modal-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-number {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255,255,255,.08);
+  color: #d7dce2;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.modal-section-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.modal-section-heading p {
+  margin: 4px 0 0;
+  color: #aab1bb;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.activity-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.activity-option {
+  min-width: 0;
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px 3px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+  color: #c7cdd5;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.activity-option svg {
+  width: 17px;
+  height: 17px;
+}
+
+.activity-option span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.activity-option-active {
+  border-color: #fff;
   background: #fff;
   color: #20242a;
-  border-color: #fff;
-  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  box-shadow: 0 6px 20px rgba(0,0,0,.16);
+}
+
+.intensity-heading {
+  margin-bottom: 2px;
+}
+
+.intensity-value {
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.intensity-value small {
+  color: #aab1bb;
+  font-size: 10px;
+}
+
+.intensity-control {
+  padding: 0 10px;
+}
+
+.intensity-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.intensity-caption span + span {
+  color: #aab1bb;
+  font-weight: 400;
+}
+
+.notes-section {
+  padding-bottom: 16px;
+}
+
+.notes-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #e5e8ec;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notes-label span {
+  color: #9099a4;
+  font-size: 10px;
+  font-weight: 500;
 }
 
 .modal-input {
   width: 100%;
-  min-height: 110px;
+  min-height: 104px;
   resize: vertical;
-  border: 1px solid rgba(255,255,255,.28);
+  border: 1px solid rgba(255,255,255,.13);
   border-radius: 12px;
-  background: rgba(255,255,255,.92);
-  color: #20242a;
-  padding: 16px;
-  font-size: 16px;
+  outline: none;
+  background: rgba(10,12,15,.28);
+  color: #fff;
+  padding: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.modal-input::placeholder {
+  color: #838c97;
+}
+
+.modal-input:focus {
+  border-color: rgba(255,255,255,.48);
+  background: rgba(10,12,15,.4);
+}
+
+.workout-form {
+  padding-top: 2px;
 }
 
 .modal-submit {
   width: 100%;
-  height: 56px;
-  margin-top: 16px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
   border: none;
   border-radius: 12px;
-  background: #20242a;
-  color: #fff;
+  background: #fff;
+  color: #20242a;
   font-weight: 800;
-  letter-spacing: .04em;
+  font-size: 14px;
+  transition: transform .16s ease, background .16s ease;
 }
 
-@media (max-width: 980px) {
-  .signin-page {
-    grid-template-columns: 1fr;
-  }
+.modal-submit:hover {
+  transform: translateY(-1px);
+  background: #f0efea;
+}
 
+@media (min-width: 641px) {
   .signin-copy {
     min-height: 54vh;
+    padding: 34px 36px;
   }
 
   .signin-heading h1 {
-    font-size: clamp(48px, 10vw, 72px);
+    font-size: clamp(54px, 8vw, 76px);
   }
 
   .signin-preview {
-    display: none;
+    display: grid;
   }
 
   .signin-panel {
     min-height: 46vh;
+    padding: 32px;
   }
 
   .cal-year {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 88px 24px 48px;
   }
 
   .cal-year-mini {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .signin-copy {
-    min-height: 48vh;
-    padding: 24px 22px 36px;
+    padding: 88px 20px 32px;
   }
 
-  .signin-heading h1 {
-    margin: 10px 0 12px;
-    font-size: 46px;
-  }
-
-  .signin-heading p {
-    font-size: 16px;
-  }
-
-  .signin-panel {
-    align-items: start;
-    padding: 36px 22px;
-  }
-
-  .login-card h2 {
-    font-size: 34px;
-  }
-
-  .nav-inner {
-    width: calc(100% - 24px);
+  .cal-month-container {
+    padding: 18px;
   }
 
   .nav .brand-name,
   .nav-user {
-    display: none;
+    display: initial;
   }
 
-  .cal-year {
-    grid-template-columns: 1fr;
-    padding: 92px 12px 32px;
-    gap: 12px;
+  .nav {
+    height: 72px;
   }
 
-  .cal-month-container {
-    padding: 12px;
-  }
-
-  .cal-year-mini {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 92px 8px 24px;
-  }
-
-  .cal-month-container-mini {
-    padding: 6px;
-  }
-
-  .cal-day {
-    font-size: 10px;
+  .nav-inner {
+    width: min(1180px, calc(100% - 48px));
   }
 
   .modal-content {
-    padding: 12px;
+    padding: 30px 28px;
   }
 
-  .exercise-icons {
-    gap: 5px;
+  .activity-options {
+    gap: 10px;
   }
 
-  .exercise-icons button {
-    height: 56px;
+  .activity-option {
+    min-height: 78px;
+    border-radius: 14px;
+  }
+
+  .activity-option span {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 981px) {
+  .signin-page {
+    grid-template-columns: minmax(0, 1.25fr) minmax(380px, .75fr);
+  }
+
+  .signin-copy,
+  .signin-panel {
+    min-height: 100vh;
+  }
+
+  .signin-copy {
+    padding: 42px clamp(32px, 6vw, 88px) 48px;
+  }
+
+  .signin-heading h1 {
+    font-size: clamp(52px, 7vw, 88px);
+  }
+
+  .signin-heading p {
+    font-size: clamp(17px, 2vw, 21px);
+  }
+
+  .cal-year {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 104px max(24px, calc((100vw - 1180px) / 2)) 56px;
+  }
+
+  .cal-year-mini {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 104px max(24px, calc((100vw - 1180px) / 2)) 56px;
+  }
+
+  .workout-modal {
+    place-items: center;
+    padding: 40px;
+  }
+
+  .modal-content {
+    padding: 34px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .workout-modal {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .modal-content {
+    padding: 18px 12px;
+  }
+
+  .activity-options {
+    gap: 4px;
+  }
+
+  .activity-option {
+    min-height: 64px;
+    border-radius: 10px;
+  }
+
+  .activity-option span {
+    font-size: 9px;
   }
 }

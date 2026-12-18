@@ -18,11 +18,17 @@ export default function SignIn() {
     <div className="signin-page">
       <section className="signin-copy">
         <div className="signin-brand">
-          <span className="brand-mark">Y</span>
-          <span>Year Tracker</span>
+          <span className="brand-mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </span>
+          <span>Pixelated Year</span>
         </div>
         <div className="signin-heading">
-          <span className="eyebrow">Build consistency</span>
+          <span className="eyebrow">Your year, in pixels</span>
           <h1>Make every day count.</h1>
           <p>
             Turn your year into a clear, colorful record of movement, effort,

@@ -1,6 +1,6 @@
-# Exercise Tracking Application
+# Pixelated Year
 
-Visual view of the days and intensities on a calendar with monthly and yearly views which can be toggled. 
+Track the days and intensity of your workouts in a colorful calendar with monthly and yearly views.
 The color of the day is determined by the intesity. 
 Colors can only be updated on days during and prior the current data.
 You can record the type of workout and log notes.

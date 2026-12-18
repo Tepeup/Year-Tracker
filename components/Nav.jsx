@@ -20,8 +20,14 @@ export default function Nav(props) {
     <nav className={styles.nav}>
       <div className="nav-inner">
         <div className="brand">
-          <span className="brand-mark">Y</span>
-          <span className="brand-name">Year Tracker</span>
+          <span className="brand-mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="brand-name">Pixelated Year</span>
         </div>
         <div className="nav-actions">
           <button

@@ -5,7 +5,6 @@ import firebase from "firebase/app";
 import "firebase/firestore";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Modal from "@material-ui/core/Modal";
 import { makeStyles } from "@material-ui/core/styles";
 import Backdrop from "@material-ui/core/Backdrop";
 import Fade from "@material-ui/core/Fade";
@@ -56,7 +55,7 @@ export default function Calendar(props) {
   });
 
   var dateObj = new Date();
-  var thismonth = dateObj.getUTCMonth() + 1; //months from 1-12
+  var thismonth = dateObj.getUTCMonth() + 1;
 
   const handleOpen = (month, day, year, week, weekDay) => {
     if (!day == 0) {
@@ -136,7 +135,6 @@ export default function Calendar(props) {
         }
       });
 
-    // Set window to current month
     setTimeout(function () {
       if (!props.mini) {
         window.location.hash = `${currentMonthString}`;
@@ -198,16 +196,18 @@ export default function Calendar(props) {
         >
           <Fade in={open.state}>
             <div>
-              <WorkoutModal
-                close={handleClose}
-                month={open.month}
-                day={open.day}
-                year={open.year}
-                week={open.week}
-                weekDay={open.weekDay}
-                submit={handleModalSubmit}
-                calendar={calendarData}
-              />
+              {open.state && (
+                <WorkoutModal
+                  close={handleClose}
+                  month={open.month}
+                  day={open.day}
+                  year={open.year}
+                  week={open.week}
+                  weekDay={open.weekDay}
+                  submit={handleModalSubmit}
+                  calendar={calendarData}
+                />
+              )}
             </div>
           </Fade>
         </Dialog>
@@ -262,18 +262,14 @@ export default function Calendar(props) {
                     x.date === todaysDate && props.month === todaysMonth
                       ? "active"
                       : ""
-                  }
-                  ${props.mini && "cal-day-mini"}`}
+                  } ${props.mini && "cal-day-mini"}`}
                   style={{ backgroundColor: x.colorCode }}
-                  onClick={(e) =>
-                    handleOpen(
-                      monthStringName,
-                      x.date,
-                      todaysYear,
-                      e.target.parentElement.getAttribute("data-index"),
-                      i
-                    )
-                  }
+                  onClick={(event) =>
+                      handleOpen(
+                        monthStringName, x.date, todaysYear,
+                        event.target.parentElement.getAttribute("data-index"), i
+                      )
+                    }
                 >
                   {x.date}
                 </div>

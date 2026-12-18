@@ -40,7 +40,12 @@ export default class Home extends React.Component {
     return (
       <div className={styles.container}>
         <Head>
-          <title>Year Tracker</title>
+          <title>Pixelated Year | Your year, in pixels</title>
+          <meta
+            name="description"
+            content="Track your workouts and see your year take shape, one pixel at a time."
+          />
+          <meta name="theme-color" content="#15181d" />
           <meta name="author" content="T. Potter"></meta>
           <meta
             name="viewport"
@@ -53,10 +58,10 @@ export default class Home extends React.Component {
           />
           <meta name="twitter:card" content="summary_large_image" />
 
-          <meta name="twitter:title" content="Exercise Tracker" />
+          <meta name="twitter:title" content="Pixelated Year" />
           <meta
             name="twitter:description"
-            content="Track and view your workout's throughout the year in a simple pixelated view!"
+            content="Track your workouts and see your year take shape, one pixel at a time."
           />
           <meta
             name="twitter:image"
